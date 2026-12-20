@@ -2,7 +2,7 @@
 
 > Versão de demonstração de um sistema real que organiza a equipe de som, transmissão e projeção dos cultos de uma igreja. Igreja, pessoas, e-mails e músicas desta demo são **fictícios**.
 
-**▶ Demo ao vivo:** _link do site_ · entre com um clique como **administração** ou como **voluntária** na faixa amarela do topo.
+**▶ Demo ao vivo: [escala-multimidia-demo.vercel.app](https://escala-multimidia-demo.vercel.app)** · entre com um clique como **administração** ou como **voluntária** na faixa amarela do topo.
 
 ![Página inicial da demo](docs/home.png)
 
