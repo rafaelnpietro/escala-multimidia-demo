@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 663 247" role="img" aria-label="Igreja Exemplo">
+  <rect x="8" y="38" width="170" height="170" rx="34" fill="#e8c55a"/>
+  <path d="M93 70v106M58 104h70" stroke="#1d1f1c" stroke-width="18" stroke-linecap="round"/>
+  <text x="206" y="118" font-family="Archivo, Arial, sans-serif" font-size="74" font-weight="800" fill="#ffffff">Igreja</text>
+  <text x="206" y="196" font-family="Archivo, Arial, sans-serif" font-size="74" font-weight="800" fill="#e8c55a">Exemplo</text>
+</svg>

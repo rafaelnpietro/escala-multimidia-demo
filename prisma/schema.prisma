@@ -1,0 +1,194 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Source {
+  AUTO
+  MANUAL
+}
+enum TokenKind {
+  EDIT
+  VIEW
+  SESSION
+}
+enum MailStatus {
+  PENDING
+  SENDING
+  SENT
+  PREVIEW
+  FAILED
+}
+model Person {
+  id String @id @default(cuid())
+  name String
+  email String? @unique
+  passwordHash String?
+  active Boolean @default(true)
+  pendingApproval Boolean @default(false)
+  canEditWorshipNotices Boolean @default(false)
+  canEditWorshipSongs Boolean @default(false)
+  consentAt DateTime?
+  createdAt DateTime @default(now())
+  seedKey String? @unique
+  sections PersonSection[]
+  unavailable Unavailability[]
+  assignments Assignment[]
+  tokens PersonToken[]
+}
+model PersonSection {
+  personId String
+  section String
+  person Person @relation(fields: [personId], references: [id], onDelete: Cascade)
+  area SectionSetting @relation(fields: [section], references: [section], onDelete: Restrict)
+  @@id([personId, section])
+}
+model Unavailability {
+  personId String
+  date DateTime @db.Date
+  person Person @relation(fields: [personId], references: [id], onDelete: Cascade)
+  @@id([personId, date])
+}
+model Service {
+  date DateTime @id @db.Date
+  cancelled Boolean @default(false)
+  note String @default("")
+  locked Boolean @default(false)
+  lockedSlots String[] @default([])
+  assignments Assignment[]
+  worshipNotices WorshipNotice[]
+  worshipSongs WorshipSetSong[]
+}
+
+model WorshipNotice {
+  id String @id @default(cuid())
+  serviceDate DateTime @db.Date
+  title String
+  body String @default("")
+  createdAt DateTime @default(now())
+  service Service @relation(fields: [serviceDate], references: [date], onDelete: Cascade)
+  attachments WorshipAttachment[]
+  @@index([serviceDate, createdAt])
+}
+
+model WorshipAttachment {
+  id String @id @default(cuid())
+  noticeId String
+  filename String
+  size Int
+  data Bytes
+  notice WorshipNotice @relation(fields: [noticeId], references: [id], onDelete: Cascade)
+  @@index([noticeId])
+}
+
+model WorshipSong {
+  id String @id @default(cuid())
+  title String
+  author String
+  lyrics String
+  catalogKey String @unique
+  services WorshipSetSong[]
+}
+
+model WorshipSetSong {
+  serviceDate DateTime @db.Date
+  songId String
+  position Int
+  service Service @relation(fields: [serviceDate], references: [date], onDelete: Cascade)
+  song WorshipSong @relation(fields: [songId], references: [id])
+  @@id([serviceDate, songId])
+  @@index([serviceDate, position])
+}
+model Assignment {
+  serviceDate DateTime @db.Date
+  section String
+  slot Int
+  personId String
+  source Source @default(AUTO)
+  pinned Boolean @default(false)
+  service Service @relation(fields: [serviceDate], references: [date], onDelete: Cascade)
+  person Person @relation(fields: [personId], references: [id], onDelete: Cascade)
+  area SectionSetting @relation(fields: [section], references: [section], onDelete: Restrict)
+  @@id([serviceDate, section, slot])
+  @@unique([serviceDate, personId])
+}
+// Área da escala (Som, Transmissão…), cadastrada pela administração.
+model SectionSetting {
+  section String @id
+  label String
+  slots Int @default(1)
+  position Int @default(0)
+  archived Boolean @default(false)
+  people PersonSection[]
+  assignments Assignment[]
+}
+model ScheduleSetting {
+  id Int @id @default(1)
+  throughYear Int
+}
+model ScheduleChange {
+  id String @id @default(cuid())
+  createdAt DateTime @default(now())
+  cause String
+  diff Json
+}
+
+model ScheduleProposal {
+  id String @id @default(cuid())
+  createdAt DateTime @default(now())
+  cause String
+  plan Json
+  reviewedAt DateTime?
+  approved Boolean?
+  @@index([reviewedAt, createdAt])
+}
+model NotificationLog {
+  id String @id @default(cuid())
+  key String @unique
+  type String
+  personId String?
+  recipient String
+  serviceDate DateTime? @db.Date
+  payload Json
+  status MailStatus @default(PENDING)
+  dueAt DateTime
+  createdAt DateTime @default(now())
+  sentAt DateTime?
+  leaseUntil DateTime?
+  attempts Int @default(0)
+  error String?
+  @@index([status, dueAt])
+  @@index([personId, type, status])
+}
+model Admin {
+  id String @id @default(cuid())
+  email String @unique
+  passwordHash String
+  alerts Boolean @default(true)
+  sessions AdminSession[]
+}
+model AdminSession {
+  hash String @id
+  adminId String
+  expiresAt DateTime
+  admin Admin @relation(fields: [adminId], references: [id], onDelete: Cascade)
+}
+model PersonToken {
+  hash String @id
+  personId String
+  kind TokenKind
+  expiresAt DateTime
+  person Person @relation(fields: [personId], references: [id], onDelete: Cascade)
+}
+model RateLimit {
+  key String @id
+  count Int @default(1)
+  expiresAt DateTime
+}
+
+model SeedMarker {
+  key String @id
+}

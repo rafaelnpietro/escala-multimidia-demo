@@ -1,0 +1,46 @@
+/* Identidade visual: carvão e dourado do logo, sobre um cinza frio e claro.
+ * Sem gradientes nem sombras: superfícies brancas com borda fina, como uma folha de escala. */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-xs: .8125rem; --text-sm: .9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 2rem; --text-3xl: 2.75rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --page-width: 72rem;
+  --page-gutter: clamp(1rem, 4vw, 2.5rem);
+
+  --color-charcoal: #24251f;
+  --color-gold: #e8c55a;
+  --color-gold-deep: #c9a43a;
+  --color-canvas: #eef0ee;
+  --color-surface: #ffffff;
+
+  --color-paper: var(--color-canvas);
+  --color-paper-2: #f6f7f5;
+  --color-paper-3: #e7eae7;
+  --color-ink: #24251f;
+  --color-muted: #5b5f58;
+  --color-rule: #d5d9d4;
+  --color-field-edge: #8d928a;
+  --color-accent: #735300;
+  --color-accent-bright: #5c4200;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #fbf1cf;
+  --color-error: #a3271f;
+  --color-error-bg: #fcebea;
+  --color-ok: #2f6143;
+  --color-ok-bg: #e4f1e8;
+  --brand-gold: var(--color-gold);
+  --brand-charcoal: var(--color-charcoal);
+  --color-print: #111;
+  --color-print-bg: #fff;
+  --color-print-rule: #999;
+  --edge-light: none;
+  --shadow-panel: none;
+
+  --type-display: var(--font-display, "Arial Narrow", ui-sans-serif, system-ui, sans-serif);
+  --type-body: var(--font-body, ui-sans-serif, system-ui, sans-serif);
+  --radius-panel: 6px;
+  --radius-part: 4px;
+  --radius-pill: 4px;
+  --tracking-display: -.01em;
+}

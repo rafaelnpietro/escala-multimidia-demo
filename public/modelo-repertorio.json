@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Canção de teste",
+    "author": "Autor de teste",
+    "lyrics": {
+      "paragraphs": [
+        { "text": "Primeira estrofe de exemplo\nSegunda linha da estrofe" },
+        { "text": "Refrão de exemplo" }
+      ]
+    }
+  }
+]
