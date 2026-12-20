@@ -94,3 +94,9 @@ export function runDemoReset() {
     await resetDemo(tx);
   }, { timeout: 60_000, maxWait: 10_000 });
 }
+
+/** Banco vazio (primeiro deploy ou reset que falhou): recria o cenário na hora. */
+export async function ensureDemoData() {
+  if (!demoMode || await db.admin.count()) return;
+  await runDemoReset();
+}

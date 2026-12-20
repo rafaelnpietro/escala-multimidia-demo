@@ -9,6 +9,7 @@ import { DayMark } from "./day-mark";
 import { dbDate, dateKey } from "@/lib/calendar";
 import { readAreaLabels } from "@/lib/sections";
 import { settingsFor } from "@/lib/schedule-db";
+import { ensureDemoData } from "@/lib/demo";
 
 async function nextSunday(today: string) {
   const service = await db.service.findFirst({
@@ -49,6 +50,7 @@ function HomeIntro({ status }: { status: [string[], Map<string, number>] | null 
 
 export default async function Home() {
   await connection();
+  await ensureDemoData().catch(() => null);
   const today = localDate();
   const status = await Promise.all([readScheduleMonths(db, today), conflictingSundaysByMonth(db, today)]).catch(() => null);
   const next = await nextSunday(today).catch(() => null);
